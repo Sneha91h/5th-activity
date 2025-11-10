@@ -1,0 +1,89 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Student {
+    char name[50];
+    float theory;
+};
+
+int main() {
+    struct Student s[5], temp;
+    int i, j, choice;
+    int entered = 0;
+
+    do {
+        printf("\n========== STUDENT SCORE MENU ==========\n");
+        printf("1. Enter student details\n");
+        printf("2. Display all students (sorted highest to lowest)\n");
+        printf("3. Show top scorer\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+        case 1:
+            printf("\nEnter details of 5 students:\n");
+            for (i = 0; i < 5; i++) {
+                printf("\nEnter name of student %d: ", i + 1);
+                scanf("%s", s[i].name);
+                printf("Enter theory marks: ");
+                scanf("%f", &s[i].theory);
+            }
+            entered = 1;
+            printf("\nStudent details entered successfully!\n");
+            break;
+
+        case 2:
+            if (!entered) {
+                printf("\n Please enter student details first (Option 1)!\n");
+                break;
+            }
+            // Sort in descending order
+            for (i = 0; i < 5; i++) {
+                for (j = i + 1; j < 5; j++) {
+                    if (s[i].theory < s[j].theory) {
+                        temp = s[i];
+                        s[i] = s[j];
+                        s[j] = temp;
+                    }
+                }
+            }
+            printf("\n---------------------------------\n");
+            printf("Name\t\tTheory Marks\n");
+            printf("---------------------------------\n");
+            for (i = 0; i < 5; i++) {
+                printf("%s\t\t%.2f\n", s[i].name, s[i].theory);
+            }
+            break;
+
+        case 3:
+            if (!entered) {
+                printf("\nPlease enter student details first (Option 1)!\n");
+                break;
+            }
+            // Ensure sorted first
+            for (i = 0; i < 5; i++) {
+                for (j = i + 1; j < 5; j++) {
+                    if (s[i].theory < s[j].theory) {
+                        temp = s[i];
+                        s[i] = s[j];
+                        s[j] = temp;
+                    }
+                }
+            }
+            printf("\n Top Scorer \n");
+            printf("Name: %s\n", s[0].name);
+            printf("Theory Marks: %.2f\n", s[0].theory);
+            break;
+
+        case 4:
+            printf("\n Exiting program... Goodbye!\n");
+            break;
+
+        default:
+            printf("\n Invalid choice! Please try again.\n");
+        }
+    } while (choice != 4);
+
+    return 0;
+}
